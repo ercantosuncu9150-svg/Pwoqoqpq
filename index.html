@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ TELEGRAM SENDER PRO | 7/24 Kesintisiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        
+        body {
+            background: radial-gradient(ellipse at 20% 30%, #0a0f1e, #020617);
+            min-height: 100vh;
+            padding: 32px;
+        }
+        
+        /* Premium Glassmorphism */
+        .glass {
+            background: rgba(15, 25, 45, 0.65);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            border: 1px solid rgba(0, 255, 255, 0.25);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+        }
+        
+        .glass-card {
+            background: rgba(10, 20, 35, 0.7);
+            backdrop-filter: blur(16px);
+            border-radius: 32px;
+            border: 1px solid rgba(45, 212, 191, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .glass-card:hover {
+            border-color: rgba(45, 212, 191, 0.5);
+            box-shadow: 0 0 30px rgba(45, 212, 191, 0.1);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #fff, #2dd4bf, #06b6d4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+        
+        .btn {
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            font-size: 0.9rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(95deg, #0f766e, #14b8a6);
+            color: white;
+            box-shadow: 0 4px 15px rgba(20, 184, 166, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(20, 184, 166, 0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(45, 212, 191, 0.4);
+            color: #cbd5e6;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(45, 212, 191, 0.15);
+            border-color: #2dd4bf;
+        }
+        
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #f87171;
+            color: #fca5a5;
+        }
+        
+        .btn-danger:hover {
+            background: rgba(239, 68, 68, 0.4);
+        }
+        
+        .status-led {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        .led-green { background: #10b981; box-shadow: 0 0 8px #10b981; }
+        .led-red { background: #ef4444; animation: none; box-shadow: none; }
+        .led-yellow { background: #f59e0b; animation: none; }
+        
+        .bot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 24px;
+            margin: 28px 0;
+        }
+        
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 14px 12px; text-align: left; border-bottom: 1px solid rgba(51, 65, 85, 0.5); color: #cbd5e6; }
+        th { color: #2dd4bf; font-weight: 600; letter-spacing: 0.5px; }
+        
+        input, textarea {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 28px;
+            padding: 14px 20px;
+            color: white;
+            outline: none;
+            transition: all 0.2s;
+        }
+        
+        input:focus, textarea:focus {
+            border-color: #2dd4bf;
+            box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.2);
+        }
+        
+        .badge {
+            background: rgba(45, 212, 191, 0.15);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2dd4bf;
+        }
+        
+        .delete-msg {
+            background: rgba(239, 68, 68, 0.2);
+            border: none;
+            padding: 6px 14px;
+            border-radius: 30px;
+            color: #fca5a5;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .delete-msg:hover {
+            background: rgba(239, 68, 68, 0.5);
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #2dd4bf; border-radius: 10px; }
+        
+        @media (max-width: 768px) {
+            body { padding: 16px; }
+            .bot-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div style="max-width: 1400px; margin: 0 auto;">
+    <!-- Header -->
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 32px;">
+        <div>
+            <h1 style="font-size: 2.8rem; font-weight: 800;">⚡ <span class="gradient-text">TELEGRAM SENDER PRO</span></h1>
+            <p style="color: #7e8aa2; margin-top: 8px;">🚀 7/24 Kesintisiz Çalışır | Render Cloud | Sonsuz Döngü</p>
+        </div>
+        <button id="addBotBtn" class="btn btn-primary" style="padding: 14px 36px; font-size: 1rem;">➕ Yeni Bot Ekle</button>
+    </div>
+    
+    <!-- Botlar -->
+    <h2 style="color: white; margin-bottom: 20px;">🤖 Aktif Botlar</h2>
+    <div id="botsContainer" class="bot-grid"></div>
+    
+    <!-- Mesaj Havuzu -->
+    <div class="glass" style="padding: 32px; margin-top: 24px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; margin-bottom: 24px;">
+            <h2 style="color: white; font-size: 1.6rem;">📨 Global Mesaj Havuzu</h2>
+            <div class="badge">♾️ Sonsuz Döngü | Sırayla Gönder | Başa Sar</div>
+        </div>
+        
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 28px;">
+            <textarea id="msgInput" rows="2" placeholder="Mesajınızı yazın (Emoji otomatik temizlenir)" style="flex: 2; resize: vertical;"></textarea>
+            <button id="addMsgBtn" class="btn btn-primary" style="padding: 12px 32px;">➕ Havuza Ekle</button>
+            <button id="clearMsgsBtn" class="btn btn-danger">🗑️ Tümünü Sil</button>
+        </div>
+        
+        <div style="overflow-x: auto;">
+            <table id="msgTable">
+                <thead><tr><th>#</th><th>Mesaj İçeriği</th><th>İşlem</th></tr></thead>
+                <tbody id="msgTableBody"></tbody>
+            </table>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 16px; background: rgba(0,0,0,0.3); border-radius: 24px;">
+            <p style="color: #5b8f9c; font-size: 0.8rem;">💡 <strong>Nasıl Çalışır?</strong> Botlar bu havuzdaki mesajları sırayla gönderir. Son mesaja gelince başa sarar (sonsuz döngü). Sunucu kapansa bile çalışmaya devam eder!</p>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div style="text-align: center; margin-top: 40px; padding: 20px; color: #4a5b7a; font-size: 0.75rem;">
+        ⚡ Telegram Sender Pro | Render'da 7/24 Çalışır | Tüm Veriler JSON'da Saklanır
+    </div>
+</div>
+
+<script>
+    const API = {
+        bots: '/api/bots',
+        messages: '/api/messages'
+    };
+    
+    let globalMessages = [];
+    let bots = [];
+    let refreshInterval = null;
+    
+    // API çağrıları
+    async function fetchBots() {
+        const res = await fetch(API.bots);
+        bots = await res.json();
+        renderBots();
+    }
+    
+    async function fetchMessages() {
+        const res = await fetch(API.messages);
+        globalMessages = await res.json();
+        renderMessages();
+    }
+    
+    async function addBot(name, token, chatId, speedMs) {
+        await fetch(API.bots, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, token, chatId, speedMs })
+        });
+        fetchBots();
+    }
+    
+    async function deleteBot(id) {
+        await fetch(`${API.bots}/${id}`, { method: 'DELETE' });
+        fetchBots();
+    }
+    
+    async function startBot(id) {
+        await fetch(`${API.bots}/${id}/start`, { method: 'POST' });
+        fetchBots();
+    }
+    
+    async function stopBot(id) {
+        await fetch(`${API.bots}/${id}/stop`, { method: 'POST' });
+        fetchBots();
+    }
+    
+    async function updateBotSpeed(id, speedMs) {
+        await fetch(`${API.bots}/${id}/speed`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ speedMs })
+        });
+        fetchBots();
+    }
+    
+    async function addMessage(text) {
+        if (!text.trim()) return;
+        await fetch(API.messages, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text })
+        });
+        fetchMessages();
+    }
+    
+    async function deleteMessage(id) {
+        await fetch(`${API.messages}/${id}`, { method: 'DELETE' });
+        fetchMessages();
+    }
+    
+    async function clearAllMessages() {
+        if (confirm('Tüm mesajlar silinecek. Devam mı?')) {
+            await fetch(API.messages, { method: 'DELETE' });
+            fetchMessages();
+        }
+    }
+    
+    // Render
+    function renderMessages() {
+        const tbody = document.getElementById('msgTableBody');
+        if (!globalMessages.length) {
+            tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">📭 Henüz mesaj yok</td></tr>';
+            return;
+        }
+        tbody.innerHTML = '';
+        globalMessages.forEach((msg, idx) => {
+            const row = tbody.insertRow();
+            row.insertCell(0).innerText = idx + 1;
+            row.insertCell(1).innerHTML = `<div style="word-break:break-word; max-width:500px;">${escapeHtml(msg.text)}</div>`;
+            const delCell = row.insertCell(2);
+            const delBtn = document.createElement('button');
+            delBtn.innerText = 'Sil';
+            delBtn.className = 'delete-msg';
+            delBtn.onclick = () => deleteMessage(msg.id);
+            delCell.appendChild(delBtn);
+        });
+    }
+    
+    function renderBots() {
+        const container = document.getElementById('botsContainer');
+        if (!bots.length) {
+            container.innerHTML = `<div class="glass-card" style="padding: 60px; text-align:center; grid-column:1/-1;">🤖 Henüz bot eklenmemiş. "Yeni Bot Ekle" butonuna tıklayın.</div>`;
+            return;
+        }
+        container.innerHTML = '';
+        bots.forEach(bot => {
+            const card = document.createElement('div');
+            card.className = 'glass-card';
+            card.style.padding = '24px';
+            card.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap;">
+                    <div>
+                        <h3 style="color:white; font-size:1.3rem;">🤖 ${escapeHtml(bot.name)}</h3>
+                        <div style="font-size:0.7rem; color:#6b8c9e; margin-top:6px;">Token: ${bot.token?.substring(0,14)}... | Chat: ${bot.chatId}</div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <button class="btn ${bot.isRunning ? 'btn-secondary' : 'btn-primary'}" data-action="toggle" data-id="${bot.id}" style="padding:8px 20px;">${bot.isRunning ? '⏸️ Durdur' : '▶️ Başlat'}</button>
+                        <button class="btn btn-danger" data-action="delete" data-id="${bot.id}" style="padding:8px 18px;">🗑️</button>
+                    </div>
+                </div>
+                <div style="margin: 20px 0;">
+                    <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap;">
+                        <span style="color:#94a3b8;">⚡ Hız:</span>
+                        <input type="range" min="500" max="10000" step="100" value="${bot.speedMs}" data-speed="${bot.id}" style="flex:1;">
+                        <span id="speedVal-${bot.id}" style="color:#2dd4bf; font-weight:600;">${(bot.speedMs/1000).toFixed(1)} sn</span>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span class="status-led ${bot.isRunning ? 'led-green' : 'led-red'}" id="led-${bot.id}"></span>
+                    <span id="status-${bot.id}" style="color:#cbd5e6; font-size:0.85rem;">${bot.status === 'running' ? '🟢 Çalışıyor' : (bot.status?.startsWith('error') ? '❌ Hata' : '⚪ Durduruldu')}</span>
+                </div>
+                <div style="margin-top: 14px; font-size:0.7rem; color:#5b8f9c;">
+                    📌 Sıra: ${(bot.currentIndex || 0) + 1} / ${globalMessages.length || 0}
+                    ${bot.lastSent ? `<br>🕐 Son: ${new Date(bot.lastSent).toLocaleTimeString()}` : ''}
+                </div>
+            `;
+            container.appendChild(card);
+            
+            // Event listeners
+            const slider = card.querySelector(`input[data-speed="${bot.id}"]`);
+            const speedSpan = document.getElementById(`speedVal-${bot.id}`);
+            slider.addEventListener('input', (e) => {
+                const val = parseInt(e.target.value);
+                speedSpan.innerText = (val/1000).toFixed(1) + " sn";
+                updateBotSpeed(bot.id, val);
+            });
+            
+            card.querySelector('[data-action="toggle"]').onclick = () => {
+                if (bot.isRunning) stopBot(bot.id);
+                else startBot(bot.id);
+            };
+            card.querySelector('[data-action="delete"]').onclick = () => {
+                if (confirm(`${bot.name} silinsin mi?`)) deleteBot(bot.id);
+            };
+        });
+    }
+    
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m]));
+    }
+    
+    // UI Updates
+    function startAutoRefresh() {
+        refreshInterval = setInterval(() => {
+            fetchBots();
+            fetchMessages();
+        }, 3000);
+    }
+    
+    // Event Listeners
+    document.getElementById('addBotBtn').onclick = () => {
+        const name = prompt("Bot Adı:", "Telegram Botum");
+        if (!name) return;
+        const token = prompt("Bot Token (BotFather'dan al):", "");
+        if (!token) return;
+        const chatId = prompt("Chat ID (örn: -1001234567890):", "");
+        if (!chatId) return;
+        const speedSec = prompt("Hız (saniye cinsinden, örn: 2):", "2");
+        const speedMs = (parseFloat(speedSec) || 2) * 1000;
+        addBot(name, token, chatId, speedMs);
+    };
+    
+    document.getElementById('addMsgBtn').onclick = () => {
+        const input = document.getElementById('msgInput');
+        if (input.value.trim()) {
+            addMessage(input.value);
+            input.value = '';
+        }
+    };
+    
+    document.getElementById('clearMsgsBtn').onclick = clearAllMessages;
+    
+    // Başlangıç
+    fetchBots();
+    fetchMessages();
+    startAutoRefresh();
+</script>
+</body>
+</html>

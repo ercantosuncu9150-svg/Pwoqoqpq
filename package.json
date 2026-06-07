@@ -1,0 +1,13 @@
+{
+  "name": "telegram-sender-bot",
+  "version": "1.0.0",
+  "description": "7/24 kesintisiz Telegram mesaj gönderici",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0"
+  }
+}
